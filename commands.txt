@@ -42,15 +42,7 @@ yt-dlp --sub-lang ptBR --write-sub --embed-subs link
 #############
 
 ## gnome settings
-gsettings set org.gnome.desktop.notifications show-banners false
-gsettings set org.gnome.desktop.notifications show-in-lock-screen false
-
-gsettings set org.gnome.desktop.privacy remember-recent-files false
-
-gsettings set org.gnome.desktop.sound allow-volume-above-100-percent true
-gsettings set org.gnome.desktop.sound event-sounds false
-
-gsettings set org.gnome.desktop.wm.preferences resize-with-right-button true
+gsettings set org.gnome.desktop.app-folders folder-children []
 
 gsettings set org.gnome.desktop.interface clock-format 24h
 gsettings set org.gnome.desktop.interface clock-show-weekday true
@@ -58,28 +50,26 @@ gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 gsettings set org.gnome.desktop.interface font-antialiasing rgba
 gsettings set org.gnome.desktop.interface font-hinting full
 
+gsettings set org.gnome.desktop.notifications show-banners false
+gsettings set org.gnome.desktop.notifications show-in-lock-screen false
+
 gsettings set org.gnome.desktop.privacy remember-recent-files false
 
-gsettings set org.gnome.desktop.app-folders folder-children []
+gsettings set org.gnome.desktop.session idle-delay 0
 
-gsettings set org.gnome.shell app-picker-layout []
-gsettings set org.gnome.shell favorite-apps []
+gsettings set org.gnome.desktop.sound allow-volume-above-100-percent true
+gsettings set org.gnome.desktop.sound event-sounds false
+
+gsettings set org.gnome.desktop.wm.preferences resize-with-right-button true
 
 gsettings set org.gnome.settings-daemon.plugins.media-keys volume-step 5
 gsettings set org.gnome.settings-daemon.plugins.power power-button-action interactive
 gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type nothing
 
+gsettings set org.gnome.shell app-picker-layout []
+gsettings set org.gnome.shell favorite-apps []
+
 gsettings set org.gnome.system.location enabled true
-
-## xdg default terminal
-xdg-mime default org.gnome.Ptyxis.desktop x-scheme-handler/terminal
-
-## set gnome shell app grid (dconf)
-dconf write /org/gnome/desktop/app-folders/folder-children "@aa{sv} []"
-dconf write /org/gnome/shell/app-picker-layout "@aa{sv} []"
-
-## set volume step (dconf)
-dconf write /org/gnome/settings-daemon/plugins/media-keys/volume-step "5"
 
 
 ######################
@@ -166,6 +156,23 @@ ddcutil setvcp 10 25
 ddcutil setvcp 10 50
 ddcutil setvcp 10 75
 ddcutil setvcp 10 100
+
+
+## Power
+# check active profile
+tuned-adm active
+
+# list available profiles
+tuned-adm list
+
+# enable gnome default profiles
+tuned-adm profile throughput-performance
+tuned-adm profile balanced
+tuned-adm profile powersave
+
+# extra profiles for laptop
+tuned-adm profile laptop-ac-powersave
+tuned-adm profile laptop-battery-powersave
 
 
 #############
