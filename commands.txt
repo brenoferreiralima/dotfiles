@@ -53,6 +53,9 @@ gsettings set org.gnome.desktop.interface font-hinting full
 gsettings set org.gnome.desktop.notifications show-banners false
 gsettings set org.gnome.desktop.notifications show-in-lock-screen false
 
+gsettings set org.gnome.desktop.peripherals.mouse accel-profile flat
+gsettings set org.gnome.desktop.peripherals.touchpad accel-profile flat
+
 gsettings set org.gnome.desktop.privacy remember-recent-files false
 
 gsettings set org.gnome.desktop.session idle-delay 0
@@ -147,6 +150,12 @@ wpctl set-default ID
 # mute/unmute mic
 pactl set-source-mute @DEFAULT_SOURCE@ toggle
 wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+# set default output volume (speakers/headphones)
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 50%
+
+# set default input volume (microphone):
+wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 50%
 
 
 ## Brightness
